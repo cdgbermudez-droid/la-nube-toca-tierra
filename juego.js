@@ -68,7 +68,7 @@ function hud(todo) {
 const proximaParada = () => PARADAS.filter(p => !G.hechas.includes(p.x)).sort((a, b) => (a.x < yo.x - 6 ? 1000 : 0) + Math.abs(a.x - yo.x) - (b.x < yo.x - 6 ? 1000 : 0) - Math.abs(b.x - yo.x))[0];
 let avisoT = 0; function aviso(html, s = 5) { const a = $("#aviso"); a.innerHTML = html; a.classList.add("va"); avisoT = s; }
 const dlg = $("#dlg"); let alCerrar = null, reloj = 0;
-function abrir(html, cl, cierra) { audio(); modo = "dialogo"; soltar(); dlg.className = cl || ""; dlg.innerHTML = html; alCerrar = cierra || null; if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; dlg.querySelectorAll("canvas[data-r]").forEach(ponerRetrato); $("#tope").classList.add("off"); }
+function abrir(html, cl, cierra) { audio(); modo = "dialogo"; soltar(); dlg.className = cl || ""; dlg.innerHTML = html; alCerrar = cierra || null; if (!dlg.open) dlg.showModal(); dlg.tabIndex = -1; (dlg.querySelector(".op button, .pie .oro") && !dlg.querySelector("figure") ? dlg.querySelector(".op button, .pie .oro") : dlg).focus({ preventScroll: true }); dlg.scrollTop = 0; dlg.querySelectorAll("canvas[data-r]").forEach(ponerRetrato); $("#tope").classList.add("off"); }
 function cerrar() { clearInterval(reloj); if (dlg.open) dlg.close(); $("#tope").classList.remove("off"); const f = alCerrar; alCerrar = null; if (f) f(); else if (yo) modo = "juego"; }
 dlg.addEventListener("cancel", e => { e.preventDefault(); if (dlg.dataset.fijo !== "1") cerrar(); });
 dlg.addEventListener("click", e => { const b = e.target.closest("[data-ac]"); if (b) ACC[b.dataset.ac]?.(b); });
@@ -80,7 +80,7 @@ function hablar(n) {
   const p = n.p, i = PARADAS.indexOf(p), hecha = G.hechas.includes(p.x), F = FOTOS[p.x]; SON.habla();
   abrir(`<div class="ficha" data-i="${i}"><div class="cara"><canvas data-r="p:${i}"></canvas><p><b>${esc(p.quien)}</b>${esc(p.rol)}</p></div><div class="cuerpo">
     <p class="eje" style="--e:${EJES[p.eje][1]}">${EJES[p.eje][0]}</p><h2>${esc(p.titulo)}</h2><p class="habla">${esc(p.habla)}</p>
-    ${F ? `<figure><img src="${F.src}" alt="${esc(F.alt)}"><figcaption>${esc(F.credito)} <a href="${esc(F.url)}" target="_blank" rel="noopener">Fuente</a></figcaption></figure>` : ""}
+    ${F ? `<figure><img src="${F.src}" alt="${esc(F.alt)}"><figcaption>${esc(F.alt)}. Foto: <a href="${esc(F.url)}" target="_blank" rel="noopener">${esc(F.credito)}</a></figcaption></figure>` : ""}
     <p>${esc(p.texto)}</p>${p.op ? `<div class="op">${mezcla(p.op).map(o => `<button data-ac="op">${esc(o)}</button>`).join("")}</div><div class="dato" aria-live="polite"></div>` : `
     ${p.seg ? `<button class="chico" data-ac="reloj" data-s="${p.seg}">Poner ${p.seg / 60} minutos</button>` : ""}<label class="nota">Bitácora del grupo (opcional)<textarea rows="3" placeholder="Lo que quieran guardar de la charla">${esc(G.notas[p.x] || "")}</textarea></label>`}
     ${ligas(p.links)}<div class="pie">${p.op && !hecha ? "" : `<button class="oro" data-ac="lista">${hecha ? "Seguir" : "Ya lo charlamos"}</button>`}<button class="chico" data-ac="cerrar">Después</button></div></div></div>`, "carta");

@@ -1,0 +1,44 @@
+{
+ "86": {
+  "archivo": "fotos/atacama.jpg",
+  "alt": "Piletas de evaporación de litio en el Salar de Atacama, vistas desde un satélite",
+  "credito": "Unión Europea, imágenes Copernicus Sentinel-2 · atribución",
+  "url": "https://commons.wikimedia.org/wiki/File:Salar_de_Atacama_-_Chile.jpg"
+ },
+ "109": {
+  "archivo": "fotos/fibra.jpg",
+  "alt": "Bandejas de empalme de fibra óptica",
+  "credito": "Syced · CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fujikura_optic_fiber_at_Science_Museum.jpg"
+ },
+ "120": {
+  "archivo": "fotos/residuos.jpg",
+  "alt": "Monitores y computadoras en desuso apilados",
+  "credito": "AvWijk · dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Ewaste-pile.jpg"
+ },
+ "139": {
+  "archivo": "fotos/servidores.jpg",
+  "alt": "Racks de servidores en un centro de datos",
+  "credito": "Carl Lender · CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Datacenter_Server_Racks_(22370909788).jpg"
+ },
+ "171": {
+  "archivo": "fotos/mapacables.jpg",
+  "alt": "Mapa mundial de los cables submarinos de telecomunicaciones",
+  "credito": "Greg Mahlknecht (datos) y colaboradores de OpenStreetMap · CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Submarine_cable_map_umap.png"
+ },
+ "180": {
+  "archivo": "fotos/salinas.jpg",
+  "alt": "Salinas Grandes, entre Jujuy y Salta",
+  "credito": "Bernard Gagnon · CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Salinas_Grandes_(Jujuy_and_Salta)_02.jpg"
+ },
+ "205": {
+  "archivo": "fotos/baterias.jpg",
+  "alt": "Celdas de batería de ion de litio",
+  "credito": "Sevenethics · CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:18650_and_21700_lithium_ion_battery_cell.jpg"
+ }
+}
