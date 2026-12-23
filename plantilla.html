@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>La nube toca tierra</title>
+<meta name="claude:search" content="Juego de acción en pixel art 3D para el taller Cultura Digital y Educación Ambiental Integral. Vera o Teo recorren tres encuentros, desarman mitos y derriten a cinco magnates de la tecnología con preguntas. Incluye consignas grupales, bitácora y guía para quien coordina.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+/*FUENTES*/
+:root{--tinta:#17122e;--noche:#241b4a;--lila:#cfc0ea;--papel:#f6ecf4;--rosa:#ffc2cf;--coral:#ff6a4d;--sol:#ffc94a;--texto:#2a2150;color-scheme:dark}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--tinta);color:var(--papel);font:400 17px/1.5 Legible,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,.oro,.chico,.tog,.pix{font-family:Pixelify,monospace;font-weight:700;line-height:1.12}
+canvas{image-rendering:pixelated}#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+.oro{background:var(--coral);color:#25091c;border:0;padding:10px 26px;font-size:27px;box-shadow:inset 0 3px 0 #ff9d84,inset 0 -5px 0 #c53f3a,0 0 0 3px var(--tinta)}
+.oro:hover{background:#ff8166}.oro:active{box-shadow:inset 0 5px 0 #c53f3a,0 0 0 3px var(--tinta);padding:13px 26px 7px}
+.chico,.tog{background:var(--noche);color:var(--papel);border:2px solid var(--lila);padding:6px 16px;font-size:22px}
+.chico:hover,.tog:hover{background:#3a2d72}
+.tog{font-size:21px}.tog[aria-pressed=true]{background:var(--sol);color:var(--tinta);border-color:var(--sol)}
+.pantalla{position:fixed;inset:0;overflow:auto;z-index:5;padding:max(20px,env(safe-area-inset-top)) 20px 24px}
+#carga{background:var(--tinta);display:grid;place-content:center;gap:14px;text-align:center;z-index:9}#carga p{font:700 28px Pixelify,monospace;max-width:22em}#carga div{height:12px;width:min(280px,70vw);margin:auto;background:var(--noche)}#carga i{display:block;height:100%;width:4%;background:var(--coral)}
+#portada{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:linear-gradient(#17122ef2,#17122ea6 48%,#17122e55 68%,#17122ee6);padding-bottom:0;gap:10px}
+.arriba{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8vh,16px);text-align:center}
+#titulo{width:min(620px,92vw,78vh);height:auto}.arriba p{max-width:33em;text-wrap:balance;font-size:clamp(16px,2.2vh,19px);text-shadow:0 2px 0 var(--tinta)}
+.botones{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
+.abajo{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:auto}#afiche{width:min(840px,104vw,118vh);height:auto;margin:0 -10px;filter:drop-shadow(0 0 0 var(--tinta))}
+.abajo p{background:var(--tinta);width:100vw;text-align:center;padding:10px 20px 14px;font-size:15px;color:var(--lila)}
+#elegir,#fin{background:#17122ed9;display:grid;place-items:center}
+.libro{background:var(--papel);color:var(--texto);width:min(860px,100%);padding:clamp(18px,3vw,34px);box-shadow:0 0 0 4px var(--tinta),0 0 0 8px var(--lila);display:grid;grid-template-columns:240px 1fr;gap:18px 34px}
+.libro .cab{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.libro h2{font-size:44px}
+.dos{display:flex;gap:10px;flex-wrap:wrap}.libro .tog{background:transparent;color:var(--texto);border-color:var(--texto)}.libro .tog:hover{background:#e6d6ea}.libro .tog[aria-pressed=true]{background:var(--texto);color:var(--papel)}
+.marco{background:linear-gradient(#ff9d7e,#c79be0 60%,#7a6ba8);align-self:start}#hret{width:100%;height:auto;display:block}
+.rol{color:#6b4fa0;font-weight:700}.libro dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:12px}dt{font-weight:700}
+.libro .desde{grid-column:1/-1;border-top:2px solid #cdb9d8;padding-top:16px;display:grid;gap:12px}.desde h3{font-size:27px}
+#fin .libro{display:block}#fin .libro>*+*{margin-top:14px}#fejes{list-style:none;padding:0;display:grid;gap:8px}#fejes li{border-left:12px solid var(--e);padding:4px 12px;display:flex;gap:14px}#fejes b{min-width:2.4em}
+/* juego */
+.hud{display:none}.jugando .hud{display:block}
+#tope{position:fixed;inset:max(12px,env(safe-area-inset-top)) 14px auto;z-index:3;pointer-events:none;display:none;grid-template-columns:auto 1fr auto;gap:8px 20px;align-items:start}.jugando #tope{display:grid}#tope.off{visibility:hidden}
+#tope button{pointer-events:auto}.jugando #tope::before{content:"";position:fixed;inset:0 0 auto;height:120px;background:linear-gradient(#17122ec4,#17122e00);z-index:-1}#quien{font:700 22px Pixelify,monospace;text-shadow:0 2px 0 var(--tinta)}
+#vida{display:flex;gap:4px;flex-wrap:wrap;max-width:200px}#vida i{width:20px;height:18px;background:var(--coral);clip-path:polygon(0 17%,17% 17%,17% 0,42% 0,42% 17%,58% 17%,58% 0,83% 0,83% 17%,100% 17%,100% 50%,83% 50%,83% 67%,67% 67%,67% 84%,58% 84%,58% 100%,42% 100%,42% 84%,33% 84%,33% 67%,17% 67%,17% 50%,0 50%)}#vida i.no{background:#5a4c86}
+.meta{justify-self:center;text-align:center;width:min(560px,100%);text-shadow:0 2px 0 var(--tinta)}.meta p{font-size:16px}#cuenta{font-size:14px;color:var(--lila)}
+#cable{position:relative;height:4px;background:var(--lila);margin:9px 6px 8px;box-shadow:0 0 0 2px var(--tinta)}#cable i{position:absolute;top:-3px;width:10px;height:10px;margin-left:-5px;background:#5a4c86;box-shadow:0 0 0 2px var(--tinta)}#cable i.j{background:var(--papel);transform:rotate(45deg)}#cable i.j.ok{background:#5a4c86}#cable u{position:absolute;top:-7px;width:6px;height:18px;margin-left:-3px;background:var(--sol);box-shadow:0 0 0 2px var(--tinta)}
+#jefe{position:fixed;left:50%;transform:translateX(-50%);top:104px;width:min(480px,86vw);z-index:3;text-align:center;text-shadow:0 2px 0 var(--tinta)}#jefe b{font:700 28px Pixelify,monospace;margin-right:10px}#jefe div{height:14px;background:var(--tinta);padding:3px;margin-top:4px}#jefe i{display:block;height:100%;width:100%;background:var(--lila)}
+#encuentro{position:fixed;left:0;right:0;top:34%;text-align:center;z-index:2;pointer-events:none;opacity:0;padding:16px 20px;background:linear-gradient(90deg,#17122e00,#17122ed0 25% 75%,#17122e00)}#encuentro span{display:block;color:var(--sol)}#encuentro b{font:700 clamp(24px,4vw,40px)/1.1 Pixelify,monospace;text-wrap:balance;display:block}#encuentro.va{animation:pasa 4.2s both}@keyframes pasa{0%,100%{opacity:0}12%,80%{opacity:1}}
+#aviso{position:fixed;left:50%;bottom:120px;transform:translate(-50%,12px);width:min(560px,90vw);background:var(--papel);color:var(--texto);padding:12px 18px;box-shadow:0 0 0 4px var(--tinta);opacity:0;pointer-events:none;transition:.2s;z-index:3;text-align:center}#aviso.va{opacity:1;transform:translate(-50%,0)}s{color:#8a5a78}
+#hablar{position:fixed;left:0;top:0;z-index:3;background:var(--sol);color:var(--tinta);border:0;padding:6px 14px;font-weight:700;box-shadow:0 0 0 3px var(--tinta);white-space:nowrap}#hablar kbd{font:700 19px Pixelify,monospace;border:2px solid;padding:0 6px;margin-right:8px}
+#poderes{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:3;gap:10px;display:none}.jugando #poderes{display:flex}
+.pod{position:relative;width:86px;height:78px;background:var(--noche);border:2px solid var(--lila);padding:4px;overflow:hidden;font-size:13px;line-height:1.1;user-select:none;-webkit-user-select:none}.pod b{display:block;font:700 28px Pixelify,monospace;color:var(--sol)}.pod::after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--c,0)*100%);background:#17122ecc}.pod.lista{background:var(--coral);color:#25091c;border-color:var(--sol)}.pod.lista b{color:#25091c}
+.tactil{display:none}#joy{position:fixed;z-index:3;width:112px;height:112px;margin:-56px;border:3px solid var(--lila);border-radius:50%;pointer-events:none}#joy i{position:absolute;inset:30px;background:var(--lila);border-radius:50%}
+/* diálogos */
+dialog{border:0;padding:0;margin:auto;color:var(--texto);background:var(--papel);box-shadow:0 0 0 4px var(--tinta),0 0 0 7px var(--lila);width:min(860px,calc(100vw - 32px));max-width:none;max-height:min(88dvh,820px);overflow:auto}dialog::backdrop{background:#17122e99}
+dialog.papel{padding:clamp(20px,4vw,36px);width:min(720px,calc(100vw - 32px))}dialog h2{font-size:clamp(34px,4.5vw,44px)}dialog h3{font-size:27px;margin-top:22px}dialog p+p{margin-top:10px}
+.ficha{display:grid;grid-template-columns:230px 1fr}.cara{background:linear-gradient(#ffb59c,#c79be0 55%,#8a7abf);display:flex;flex-direction:column;justify-content:flex-end}.cara canvas{width:100%;height:auto;display:block}.cara p{background:var(--texto);color:var(--papel);padding:8px 16px 12px;line-height:1.3}.cara b{display:block;font:700 28px Pixelify,monospace;color:var(--sol)}
+.cuerpo{padding:24px 28px 26px;display:grid;gap:12px;align-content:start}.cuerpo p+p{margin:0}.eje{font-size:15px;font-weight:700;border-left:12px solid var(--e);padding-left:10px}.habla{font-size:19px;font-style:italic;color:#6b4fa0}.habla::before{content:"«"}.habla::after{content:"»"}.habla.grande{font-size:26px;line-height:1.3}
+dialog.oscura{background:var(--noche);color:var(--papel)}.oscura .habla{color:var(--rosa)}
+.op{display:grid;gap:10px}.op button{text-align:left;background:#fff;color:var(--texto);border:2px solid #8a7abf;padding:11px 15px}.op button:not(:disabled):hover{background:#ffe9b0}.op .no{opacity:.6;text-decoration:line-through}.op .si{background:#c9f0c0;border-color:#2f7a3a;font-weight:700}.dato:not(:empty){background:#ffe9b0;color:var(--texto);padding:12px 16px}.dato h3{margin:0 0 4px}
+.nota{display:grid;gap:4px;font-weight:700;font-size:15px}textarea{font:400 16px/1.4 Legible,sans-serif;padding:10px;border:2px solid #8a7abf;background:#fff;color:var(--texto);width:100%;resize:vertical}
+.ligas{display:flex;flex-wrap:wrap;gap:4px 18px}.ligas a{padding:8px 0}a{color:#5a35a8;font-weight:700}.oscura a{color:var(--rosa)}
+.pie{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;align-items:center}dialog .pie:not(.cuerpo .pie){margin-top:22px}figure img{width:100%;height:auto;max-height:240px;object-fit:cover;display:block}figcaption{font-size:14px;margin-top:4px}
+.togs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.papel .tog{background:transparent;color:var(--texto);border-color:var(--texto)}.papel .tog[aria-pressed=true]{background:var(--texto);color:var(--papel)}.brillo{display:flex;gap:12px;align-items:center;margin-top:12px;min-height:44px}.brillo input{accent-color:var(--coral);flex:1;max-width:260px}
+.teclas{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;margin-top:8px}.tenue{color:#5b4c80;font-size:16px;margin-top:4px}.pre{white-space:pre-wrap}.mitos{padding-left:20px}
+.lista{list-style:none;padding:0;margin-top:8px}.lista button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid #cdb9d8;padding:8px 6px}.lista button:hover{background:#ffe9b0}.lista i{width:16px;height:16px;flex:none;box-shadow:0 0 0 2px var(--texto)}.lista span{margin-left:auto;font-size:15px;color:#5b4c80;white-space:nowrap}.ejes{display:grid;gap:6px;margin-top:8px}.ejes span{border-left:12px solid var(--e);padding-left:10px}
+@media (max-width:640px){
+ .ficha{grid-template-columns:1fr}.cara{flex-direction:row;justify-content:flex-start;align-items:flex-end;height:112px;overflow:hidden}.cara canvas{width:130px;align-self:flex-start}.cara p{flex:1}.cuerpo{padding:18px 18px 22px}dialog.carta{margin:auto 0 0;width:100vw;max-height:86dvh}.libro{grid-template-columns:112px 1fr;gap:14px 16px}.libro h2{font-size:30px}.libro dl{display:block}.libro dd{margin:0 0 6px}#hinfo{font-size:16px}
+ #tope{grid-template-columns:1fr auto}.meta{grid-column:1/-1;grid-row:2;width:100%}#jefe{top:150px}.teclas{grid-template-columns:1fr}.teclas dd{margin:0 0 6px;padding-left:12px}#afiche{width:150vw;max-width:none;margin:0 -30vw}#portada{overflow-x:hidden}
+}
+@media (max-height:520px){#titulo{width:min(300px,50vw)}.arriba p{display:none}#jefe{top:80px}#encuentro{top:26%}}
+@media (pointer:coarse){#poderes{left:auto;right:12px;transform:none;display:none}.jugando #poderes{display:grid;grid-template-columns:68px 68px 84px;gap:8px}.pod{width:68px;height:62px;font-size:11px;padding:2px}.pod b{font-size:19px}.pod#br{width:84px}#mate{order:1}#besq{order:2}#batq{order:3}#mate,#besq{height:80px}.pod.grande{width:84px;height:80px;background:var(--coral);color:#25091c}.pod.grande b{color:#25091c}.tactil{display:block}#hablar kbd{display:none}#hablar{min-height:48px}#aviso{bottom:auto;top:176px}}
+@media (prefers-reduced-motion:reduce){#encuentro.va{animation-timing-function:steps(1)}#aviso{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="Escena del juego"></canvas>
+<div id="tope"><div><p id="quien"></p><div id="vida" role="img"></div></div><div class="meta"><p id="sigue"></p><div id="cable" aria-hidden="true"></div><p id="cuenta"></p></div><button id="bpausa" class="chico">Pausa</button></div>
+<div id="jefe" hidden><b></b><span></span><div><i></i></div></div>
+<div id="encuentro" class="hud"></div>
+<div id="aviso" class="hud" role="status"></div>
+<button id="hablar" class="hud" hidden><kbd>F</kbd><span></span></button>
+<div id="poderes"><button class="pod" id="bq"><b>Q</b><span></span></button><button class="pod" id="be"><b>E</b><span></span></button><button class="pod" id="br"><b>R</b><span>Asamblea</span></button><button class="pod grande tactil" id="batq"><b>?</b><span>Preguntar</span></button><button class="pod tactil" id="besq"><b>»</b><span>Esquivar</span></button><button class="pod" id="mate"><b>3</b><span>Mate (C)</span></button></div>
+<div id="joy" hidden><i></i></div>
+<section id="portada" class="pantalla" hidden><div class="arriba"><h1><canvas id="titulo" role="img" aria-label="La nube toca tierra"></canvas></h1><p>Cinco magnates dicen que la nube flota y no pesa nada. Salí al camino, juntá gente y derretilos a preguntas.</p><div class="botones"><button id="seguir" class="oro">Seguir la partida</button><button id="jugar" class="oro">Jugar</button><button id="guia" class="chico">Recorrido y guía</button></div></div><div class="abajo"><canvas id="afiche" role="img" aria-label="Los cinco magnates, en caricatura, derritiéndose"></canvas><p>Taller Cultura Digital y Educación Ambiental Integral: desafíos de la materialidad de la inteligencia artificial. Los magnates son caricaturas ficticias.</p></div></section>
+<section id="elegir" class="pantalla" hidden><div class="libro"><div class="cab"><h2>¿Quién sale al camino?</h2><div class="dos"><button class="tog" data-h="vera" aria-pressed="true">Vera</button><button class="tog" data-h="teo" aria-pressed="false">Teo</button></div></div><div class="marco"><canvas id="hret"></canvas></div><div id="hinfo"></div><div class="desde"><h3>¿Desde dónde?</h3><div class="dos"><button class="tog" data-e="3" aria-pressed="true">Primer encuentro</button><button class="tog" data-e="71" aria-pressed="false">Segundo</button><button class="tog" data-e="177" aria-pressed="false">Tercero</button></div><div class="dos"><button class="tog" id="epaseo" aria-pressed="false">Modo paseo: nadie te hace daño</button></div><div class="botones" style="justify-content:flex-start"><button id="salir" class="oro">Salir al camino</button><button id="volver" class="tog">Volver</button></div></div></div></section>
+<section id="fin" class="pantalla" hidden><div class="libro"><h2>La nube tocó tierra</h2><p>Un centro de datos no es solo un edificio con servidores: hay energía, agua, minerales, trabajo y decisiones. La tecnología no elimina la materialidad. La reorganiza y, muchas veces, la vuelve invisible.</p><p id="fcuenta"></p><ul id="fejes"></ul><p><b>Para llevarse a la escuela:</b> ¿qué pregunta de hoy harían mañana en su aula?</p><div class="botones" style="justify-content:flex-start"><button id="fseguir" class="oro">Seguir caminando</button><button id="fbit" class="tog">Ver la bitácora</button><button id="finicio" class="tog">Volver al inicio</button></div></div></section>
+<dialog id="dlg" aria-label="Conversación"></dialog>
+<section id="carga" class="pantalla"><p>Desenrollando el cable…</p><div><i></i></div></section>
+<script>/*THREE*/</script>
+<script>
+/*JUEGO*/
+</script>
+</body>
+</html>
